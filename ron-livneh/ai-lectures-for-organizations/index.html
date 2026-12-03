@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/assets/css/styles.css">
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/forms.js" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"הרצאות בינה מלאכותית לארגונים עם רון ליבנה","description":"הרצאות נגישות ואנושיות על בינה מלאכותית, עתיד העבודה, מדע וטכנולוגיה לארגונים, אירועי חברה וכנסים.","url":"https://www.livnehtalks.co.il/ron-livneh/ai-lectures-for-organizations/","serviceType":"הרצאות בינה מלאכותית לארגונים","areaServed":"ישראל","provider":{"@type":"Person","@id":"https://www.livnehtalks.co.il/ron-livneh/#person","name":"רון ליבנה","url":"https://www.livnehtalks.co.il/ron-livneh/"},"audience":{"@type":"Audience","audienceType":"חברות, ארגונים וכנסים מקצועיים"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"עמוד ראשי","item":"https://www.livnehtalks.co.il/"},{"@type":"ListItem","position":2,"name":"רון ליבנה","item":"https://www.livnehtalks.co.il/ron-livneh/"},{"@type":"ListItem","position":3,"name":"הרצאות בינה מלאכותית לארגונים","item":"https://www.livnehtalks.co.il/ron-livneh/ai-lectures-for-organizations/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Service","name":"הרצאות בינה מלאכותית לארגונים עם רון ליבנה","description":"הרצאות נגישות ואנושיות על בינה מלאכותית, עתיד העבודה, גוף האדם וטכנולוגיה לארגונים, אירועי חברה וכנסים.","url":"https://www.livnehtalks.co.il/ron-livneh/ai-lectures-for-organizations/","serviceType":"הרצאות פרונטליות או אונליין לארגונים","areaServed":[{"@type":"Country","name":"Israel"},{"@type":"Country","name":"Spain"},{"@type":"AdministrativeArea","name":"Europe"}],"availableChannel":{"@type":"ServiceChannel","serviceUrl":"https://www.livnehtalks.co.il/ron-livneh/#contact"},"provider":{"@type":"Person","@id":"https://www.livnehtalks.co.il/ron-livneh/#person","name":"רון ליבנה","url":"https://www.livnehtalks.co.il/ron-livneh/"},"audience":{"@type":"Audience","audienceType":"חברות, ארגונים וכנסים מקצועיים"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"עמוד ראשי","item":"https://www.livnehtalks.co.il/"},{"@type":"ListItem","position":2,"name":"רון ליבנה","item":"https://www.livnehtalks.co.il/ron-livneh/"},{"@type":"ListItem","position":3,"name":"הרצאות בינה מלאכותית לארגונים","item":"https://www.livnehtalks.co.il/ron-livneh/ai-lectures-for-organizations/"}]}]}</script>
 </head>
 <body class="speaker-ron lecture-page intent-page">
   <a class="skip-link" href="#main">דלגו לתוכן</a>
@@ -102,12 +102,15 @@
         <fieldset>
           <div class="form-grid">
             <label>שם מלא<input name="name" autocomplete="name" required></label>
-            <label>ארגון<input name="organization" autocomplete="organization" required></label>
+            <label>ארגון<input name="organization" autocomplete="organization"></label>
             <label>טלפון<input name="phone" type="tel" autocomplete="tel" required></label>
-            <label>אימייל<input name="email" type="email" autocomplete="email" required></label>
+            <label>אימייל<input name="email" type="email" autocomplete="email"></label>
+            <label>תאריך האירוע<input name="event_date" type="date"></label>
+            <label>מיקום האירוע<input name="event_location" autocomplete="address-level2" placeholder="עיר ומדינה"></label>
           </div>
-          <label>הרצאה מבוקשת<select name="service" required><option value="">בחרו הרצאה</option><option>AI: להבין את המהפכה</option><option>עתיד העבודה: מה יישאר אנושי בעולם אוטומטי?</option><option>עתיד הגוף האנושי</option><option>הצד האפל של היופי</option><option>עדיין לא בטוחים</option></select></label>
-          <label>כמה מילים על האירוע<textarea name="message" rows="4" required></textarea></label>
+          <label>הרצאה מבוקשת<select name="service"><option value="">בחרו הרצאה</option><option>AI: להבין את המהפכה</option><option>עתיד העבודה: מה יישאר אנושי בעולם אוטומטי?</option><option>עתיד הגוף האנושי</option><option>הצד האפל של היופי</option><option>עדיין לא בטוחים</option></select></label>
+          <label>פורמט מבוקש<select name="format"><option value="">בחרו פורמט</option><option>פרונטלי בישראל</option><option>פרונטלי בספרד או באירופה</option><option>אונליין</option></select></label>
+          <label>כמה מילים על האירוע<textarea name="message" rows="4"></textarea></label>
           <label class="honeypot" aria-hidden="true">נא להשאיר ריק<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
           <p class="form-consent">הפרטים ישמשו רק כדי לחזור אליכם בנוגע לפנייה.</p>
           <button class="button" type="submit">שליחת פרטים</button>

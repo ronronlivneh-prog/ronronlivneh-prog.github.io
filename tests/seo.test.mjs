@@ -156,7 +156,12 @@ test("organization landing pages provide visible buyer-focused content and disco
     const service = data?.["@graph"].find((entry) => entry["@type"] === "Service");
     const breadcrumbs = data?.["@graph"].find((entry) => entry["@type"] === "BreadcrumbList");
     assert.equal(service?.url, item.canonical, item.path);
-    assert.equal(service?.areaServed, "ישראל", item.path);
+    if (item.path.startsWith("ron-livneh/")) {
+      assert.deepEqual(service?.areaServed?.map((place) => place.name), ["Israel", "Spain", "Europe"], item.path);
+      assert.equal(service?.availableChannel?.serviceUrl, `${host}/ron-livneh/#contact`, item.path);
+    } else {
+      assert.equal(service?.areaServed, "ישראל", item.path);
+    }
     assert.equal(breadcrumbs?.itemListElement?.at(-1)?.item, item.canonical, item.path);
   }
 });
@@ -300,7 +305,8 @@ test("lecture pages describe the service and its breadcrumb trail", () => {
     const breadcrumbs = data?.["@graph"].find((item) => item["@type"] === "BreadcrumbList");
 
     assert.ok(service, path);
-    assert.equal(service.serviceType, "הרצאה", path);
+    if (path.startsWith("ron-livneh/")) assert.equal(service.serviceType, "הרצאה פרונטלית או אונליין", path);
+    else assert.equal(service.serviceType, "הרצאה", path);
     assert.ok(service.provider?.name?.includes("ליבנה"), path);
     assert.ok(service.provider?.url?.startsWith(`${host}/`), path);
     assert.ok(breadcrumbs, path);

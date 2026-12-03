@@ -181,7 +181,7 @@ test("Ron's lecture cards use her real stage photos and the approved beauty imag
   assert.match(ron, /alt="רון ליבנה מרצה מול קהל על בינה מלאכותית"/);
   assert.match(ron, /alt="רון ליבנה מרצה על במה"/);
   assert.match(ron, /alt="רון ליבנה מרצה על רובוטיקה ועתיד הגוף"/);
-  assert.match(body, /alt="רון ליבנה מרצה על רובוטיקה ועתיד הגוף"/);
+  assert.match(body, /alt="רון ליבנה מרצה על טכנולוגיה ועתיד הגוף"/);
   assert.match(ron, /אישה מקהילת הקאיאן עם טבעות צוואר מסורתיות עובדת על נול/);
   assert.match(beauty, /CEphoto, Uwe Aranas/);
   assert.match(beauty, /CC BY-SA 3\.0/);
@@ -299,6 +299,7 @@ test("Ron's profile links to two full interviews with local thumbnails", () => {
 test("contact forms use isolated verified Formspree endpoints for each speaker", () => {
   const ronPages = [
     "ron-livneh/index.html",
+    "ron-livneh/ai-lectures-for-organizations/index.html",
     "ron-livneh/ai-understand-the-revolution/index.html",
     "ron-livneh/future-of-work/index.html",
     "ron-livneh/future-of-the-human-body/index.html",
@@ -317,6 +318,15 @@ test("contact forms use isolated verified Formspree endpoints for each speaker",
     assert.match(form, /data-endpoint-status="ready"/, path);
     assert.doesNotMatch(form, /<fieldset disabled>/, path);
     assert.doesNotMatch(form, /data-local-form-notice/, path);
+    const requiredFields = [...form.matchAll(/<(?:input|select|textarea)\b[^>]*\brequired\b[^>]*>/g)]
+      .map(([field]) => field.match(/\bname="([^"]+)"/)?.[1]);
+    assert.deepEqual(requiredFields, ["name", "phone"], path);
+    const serviceSelect = form.match(/<select name="service">[\s\S]*?<\/select>/)?.[0] ?? "";
+    assert.match(serviceSelect, /AI: להבין את המהפכה/, path);
+    assert.match(serviceSelect, /עתיד העבודה: מה יישאר אנושי בעולם אוטומטי\?/, path);
+    assert.match(serviceSelect, /עתיד הגוף האנושי/, path);
+    assert.match(serviceSelect, /הצד האפל של היופי/, path);
+    assert.match(serviceSelect, /עדיין לא בטוחים/, path);
   }
 
   for (const path of erezPages) {

@@ -67,7 +67,7 @@ test("approved Hebrew search intents are mapped to visible relevant pages", () =
   const cases = [
     {
       path: "ron-livneh/index.html",
-      phrases: ["רון ליבנה מרצה", "הרצאות מדע וטכנולוגיה"],
+      phrases: ["רון ליבנה מרצה", "עתיד הגוף האנושי"],
     },
     {
       path: "ron-livneh/ai-lectures-for-organizations/index.html",
@@ -281,7 +281,7 @@ test("indexable pages expose unique canonical URLs and matching social metadata"
 
 test("the homepage and speaker profiles use entity-focused titles and structured data", () => {
   const homepage = read("index.html");
-  assert.match(homepage, /<title>רון ליבנה וארז ליבנה \| הרצאות על חדשנות, עתידנות, מדע וטכנולוגיה<\/title>/);
+  assert.match(homepage, /<title>רון ליבנה וארז ליבנה \| הרצאות על AI, חדשנות ועתיד האדם<\/title>/);
   assert.ok(structuredData(homepage).some((data) => data["@graph"]?.some((item) => item["@type"] === "WebSite")));
 
   for (const path of profilePages) {
